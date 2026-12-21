@@ -1,5 +1,6 @@
 //this code is taken from geo chronicle
 
+
 // Create arrow image
 function makeArrowImage() {
     const canvas = document.createElement("canvas");
