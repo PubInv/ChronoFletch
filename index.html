@@ -1,4 +1,22 @@
 <!DOCTYPE html>
+<!--
+    index.html -- sample ChronoFletch Demo code
+    Copyright (C) 2026  Robert L. Read, Akash Shah, Hieu Ngo
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as
+    published by the Free Software Foundation, either version 3 of the
+    License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,10 +26,49 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div>
+    <button id="my-btn">Click Me!</button>
+    </div>
     <div id="map"></div>
     <script src="https://api.mapbox.com/mapbox-gl-js/v3.37.0/mapbox-gl.js"></script>
 </body>
 <script src="env.js"></script>
 <script src="script.js"></script>
 <script src="chronofletch.js"></script>
+
+<script>
+  var map = null;
+  init();
+  const button = document.querySelector("#my-btn");
+
+const points = [
+    { lng: 75.7873, lat: 26.9124, time_ms: 1000 },
+    { lng: 78.0081, lat: 27.1767, time_ms: 2000 },
+    { lng: 77.2090, lat: 28.6139, time_ms: 3000 }
+];
+
+
+  button.addEventListener("click", () => {
+      button.textContent = "Clicked!";
+      draw_points(points);
+  });
+
+
+
+function  init() {
+    map = new mapboxgl.Map({
+        container: "map",
+        style: "mapbox://styles/mapbox/streets-v12",
+        center: [75.7873, 26.9124],
+        zoom: 5
+    });
+
+    map.addControl(new mapboxgl.NavigationControl());
+}
+function draw_points(points) {
+          drawChroniclePath(map, points);
+      }
+
+
+  </script>
 </html>
